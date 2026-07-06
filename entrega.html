@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Entrega - Taller JWT</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a2e; background: #f0f4f8; padding: 40px 20px; }
+    .page { max-width: 860px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.12); overflow: hidden; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%); color: #fff; padding: 48px 48px 36px; }
+    .header h1 { font-size: 26px; font-weight: 700; letter-spacing: .5px; }
+    .header .subtitle { font-size: 14px; color: #a8b2d8; margin-top: 6px; }
+    .header .badge { display: inline-block; background: #e94560; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-top: 14px; letter-spacing: 1px; text-transform: uppercase; }
+    .repo-bar { background: #0f3460; color: #8be9fd; padding: 14px 48px; font-size: 13px; font-family: monospace; display: flex; align-items: center; gap: 10px; }
+    .repo-bar span { color: #6272a4; }
+    .repo-bar a { color: #8be9fd; text-decoration: none; word-break: break-all; }
+    .body { padding: 40px 48px; }
+    .hito { margin-bottom: 40px; }
+    .hito-title { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .hito-num { background: #0f3460; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+    .hito-title h2 { font-size: 18px; font-weight: 700; color: #1a1a2e; }
+    .analysis { background: #f8f9ff; border-left: 4px solid #0f3460; border-radius: 0 8px 8px 0; padding: 18px 20px; font-size: 14px; line-height: 1.75; color: #2d3561; }
+    .screenshot-box { border: 2px dashed #cbd5e0; border-radius: 8px; padding: 32px; text-align: center; color: #718096; font-size: 13px; margin-top: 16px; background: #fafafa; }
+    .screenshot-box strong { display: block; font-size: 14px; color: #4a5568; margin-bottom: 6px; }
+    .endpoint-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    .endpoint-table th { background: #1a1a2e; color: #fff; padding: 10px 14px; text-align: left; }
+    .endpoint-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; }
+    .endpoint-table tr:last-child td { border-bottom: none; }
+    .method { font-weight: 700; font-family: monospace; }
+    .post { color: #0f3460; } .get { color: #276749; }
+    .url { font-family: monospace; color: #2d3561; }
+    .tag-vuln { background: #fff5f5; color: #c53030; border: 1px solid #fed7d7; font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+    .tag-secure { background: #f0fff4; color: #276749; border: 1px solid #c6f6d5; font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+    .divider { height: 1px; background: #e2e8f0; margin: 32px 0; }
+    .footer { background: #1a1a2e; color: #6272a4; text-align: center; padding: 20px; font-size: 12px; }
+    code { background: #eef2ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ENCABEZADO -->
+  <div class="header">
+    <div class="badge">Entrega Taller</div>
+    <h1>Taller Práctico Parte 1<br>Criptografía y Seguridad Básica con JWT</h1>
+    <div class="subtitle">Refugio de Mascotas "Patitas al Rescate" &nbsp;·&nbsp; Spring Boot 3 + PostgreSQL + BCrypt + Auth0 JWT</div>
+  </div>
+
+  <!-- REPO LINK -->
+  <div class="repo-bar">
+    <span>&#128279; GitHub:</span>
+    <a href="https://github.com/jhonguamansanmartin-max/Taller-Pr-ctico-Criptograf-a-y-Seguridad-B-sica-con-JWT" target="_blank">
+      https://github.com/jhonguamansanmartin-max/Taller-Pr-ctico-Criptograf-a-y-Seguridad-B-sica-con-JWT
+    </a>
+  </div>
+
+  <div class="body">
+
+    <!-- HITO 1 -->
+    <div class="hito">
+      <div class="hito-title">
+        <span class="hito-num">HITO 1</span>
+        <h2>Registro y Login Vulnerable en Texto Plano</h2>
+      </div>
+
+      <div class="screenshot-box">
+        <strong>Captura 1 — pgAdmin: SELECT * FROM usuarios;</strong>
+        [Pegar aquí la captura de pantalla mostrando username y password en texto plano]
+      </div>
+
+      <div class="analysis" style="margin-top:16px;">
+        <strong style="display:block;margin-bottom:8px;">Análisis Técnico — Vulnerabilidad Crítica del Almacenamiento en Texto Plano:</strong>
+        Almacenar contraseñas en texto plano representa una vulnerabilidad de nivel crítico porque expone directamente las credenciales de todos los usuarios ante cualquier acceso no autorizado a la base de datos. Un atacante interno (DBA, desarrollador con acceso al servidor) puede leer y utilizar todas las contraseñas sin ningún esfuerzo adicional, comprometiendo no solo el sistema del refugio sino también otras plataformas donde el usuario reutilice esa contraseña. En escenarios externos, una inyección SQL exitosa en cualquier endpoint que consulte la tabla <code>usuarios</code> —incluso uno aparentemente inocuo— permitiría al atacante extraer el listado completo con un simple <code>UNION SELECT</code>, obteniendo credenciales operativas al instante. A diferencia del hash criptográfico, el texto plano no requiere ningún proceso de inversión ni fuerza bruta: la información está lista para ser explotada tal como reside en disco. Finalmente, en caso de un volcado de base de datos (backup filtrado, ataque de ransomware o brecha en el proveedor cloud), toda la identidad digital de voluntarios y adoptantes del refugio quedaría comprometida de forma permanente e irreversible.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- HITO 2 -->
+    <div class="hito">
+      <div class="hito-title">
+        <span class="hito-num">HITO 2</span>
+        <h2>Cifrado con BCrypt — Criptografía Unidireccional</h2>
+      </div>
+
+      <div class="screenshot-box">
+        <strong>Captura 2 — pgAdmin: comparación adoptante_pedro vs voluntario_carlos</strong>
+        [Pegar aquí la captura mostrando password plana vs hash $2a$...]
+      </div>
+
+      <div class="analysis" style="margin-top:16px;">
+        <strong>Dependencia agregada:</strong> <code>org.mindrot:jbcrypt:0.4</code><br><br>
+        El servicio ahora aplica <code>BCrypt.hashpw()</code> al registrar y <code>BCrypt.checkpw()</code> al autenticar.
+        El hash resultante tiene el prefijo <code>$2a$10$...</code> y es irreversible por diseño
+        (función unidireccional + salt aleatorio integrado).
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- HITO 3 -->
+    <div class="hito">
+      <div class="hito-title">
+        <span class="hito-num">HITO 3</span>
+        <h2>Generación del Token JWT en el Login</h2>
+      </div>
+
+      <div class="screenshot-box">
+        <strong>Captura 3 — Postman: POST /api/auth/login → token JWT devuelto</strong>
+        [Pegar aquí la captura del token JWT desde Postman]
+      </div>
+
+      <div class="analysis" style="margin-top:16px;">
+        <strong>Dependencia agregada:</strong> <code>com.auth0:java-jwt:4.4.0</code><br><br>
+        El token se firma con <strong>HMAC256</strong>, tiene validez de <strong>30 minutos</strong>
+        e incluye los claims: <code>sub</code> (username) y <code>rol</code>.
+        Estructura de respuesta JSON:
+        <code>{ "token": "...", "tipo": "Bearer", "username": "...", "rol": "..." }</code>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- HITO 4 -->
+    <div class="hito">
+      <div class="hito-title">
+        <span class="hito-num">HITO 4</span>
+        <h2>Protección Manual del Endpoint /perfil</h2>
+      </div>
+
+      <div class="screenshot-box">
+        <strong>Captura 4a — GET /perfil con token válido → 200 OK</strong>
+        [Pegar aquí la captura del saludo dinámico por rol]
+      </div>
+
+      <div class="screenshot-box" style="margin-top:12px;">
+        <strong>Captura 4b — GET /perfil con token manipulado → 401 Unauthorized</strong>
+        [Pegar aquí la captura del rechazo por firma inválida]
+      </div>
+
+      <div class="analysis" style="margin-top:16px;">
+        El controlador extrae manualmente el token de la cabecera
+        <code>Authorization: Bearer &lt;token&gt;</code>, lo verifica con <code>JwtUtil.verificarToken()</code>
+        usando HMAC256. Cualquier alteración de un solo carácter rompe la firma digital y genera
+        una excepción <code>JWTVerificationException</code>, retornando HTTP <strong>401 Unauthorized</strong>.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- TABLA DE ENDPOINTS -->
+    <div class="hito">
+      <div class="hito-title">
+        <span class="hito-num">RESUMEN</span>
+        <h2>Endpoints Implementados</h2>
+      </div>
+      <table class="endpoint-table">
+        <thead>
+          <tr>
+            <th>Método</th><th>URL</th><th>Descripción</th><th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="method post">POST</span></td>
+            <td class="url">/api/auth/registrar</td>
+            <td>Registro de usuario con hash BCrypt</td>
+            <td><span class="tag-secure">SEGURO</span></td>
+          </tr>
+          <tr>
+            <td><span class="method post">POST</span></td>
+            <td class="url">/api/auth/login</td>
+            <td>Login — retorna token JWT firmado (30 min)</td>
+            <td><span class="tag-secure">SEGURO</span></td>
+          </tr>
+          <tr>
+            <td><span class="method get">GET</span></td>
+            <td class="url">/api/auth/perfil</td>
+            <td>Perfil protegido — valida JWT manual</td>
+            <td><span class="tag-secure">SEGURO</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /body -->
+
+  <div class="footer">
+    Taller Práctico Parte 1 &nbsp;·&nbsp; Criptografía y Seguridad Básica con JWT &nbsp;·&nbsp;
+    <a href="https://github.com/jhonguamansanmartin-max/Taller-Pr-ctico-Criptograf-a-y-Seguridad-B-sica-con-JWT" style="color:#8be9fd;">Ver repositorio en GitHub</a>
+  </div>
+
+</div>
+</body>
+</html>
